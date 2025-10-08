@@ -309,3 +309,30 @@ startButton.addEventListener("click", () => {
   startGame();
   swipeDirection = "";
 });
+
+// Ajout gestion des boutons directionnels
+document.addEventListener("DOMContentLoaded", () => {
+  const upBtn = document.querySelector(".dir-btn.up");
+  const downBtn = document.querySelector(".dir-btn.down");
+  const leftBtn = document.querySelector(".dir-btn.left");
+  const rightBtn = document.querySelector(".dir-btn.right");
+
+  if (upBtn && downBtn && leftBtn && rightBtn) {
+    upBtn.addEventListener("click", () => {
+      slideUp();
+      document.getElementById("score").innerText = score;
+    });
+    downBtn.addEventListener("click", () => {
+      slideDown();
+      document.getElementById("score").innerText = score;
+    });
+    leftBtn.addEventListener("click", () => {
+      slideLeft();
+      document.getElementById("score").innerText = score;
+    });
+    rightBtn.addEventListener("click", () => {
+      slideRight();
+      document.getElementById("score").innerText = score;
+    });
+  }
+});
